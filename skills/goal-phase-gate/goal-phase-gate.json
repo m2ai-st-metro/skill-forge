@@ -1,0 +1,6 @@
+{
+  "goal": "All 12 Quillmere episodes posted and on /videos",
+  "sessions": ["ef7e791e-2c9d-499c-af9c-42bec4c60219"],
+  "checklist": "/home/apexaipc/content/m2ai/2026-11-05-museum-of-moving-types/GOAL-CHECKLIST.md",
+  "checker": "/home/apexaipc/content/m2ai/2026-11-05-museum-of-moving-types/tools/goal-check.py"
+}
