@@ -1,0 +1,36 @@
+name: quick
+version: "1.0.0"
+status: cold
+created: null
+last_reviewed: "2026-11-10"
+sync_hash: 46810fc61b6743e6f886ca4e274ce8e38b48a3a4433e9bf91d4e964f8fc98391
+
+source:
+  type: internal-tool
+  url: null
+  author: "Matthew Snow"
+  date: null
+
+taxonomy:
+  domain: capture
+  complexity: basic
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog:
+    - "1.0.0 (2026-11-10): cold-archived at Matthew's request after 0 invocations in 30 days. Captured ideas as inert Teletraan proposals; teletraan.mjs propose and /email-triage remain the capture paths. Removed from ~/.claude/skills. The public pack copy (m2ai-workflow-content/skills/quick) is unaffected. Never delete this copy."
+
+dependencies: []
