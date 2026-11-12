@@ -1,8 +1,8 @@
 name: model-router
 version: "1.0.0"
-status: draft
+status: cold
 created: "2026-04-03"
-last_reviewed: null
+last_reviewed: "2026-11-12"
 sync_hash: null
 
 source:
@@ -30,6 +30,7 @@ learning:
 lineage:
   parent_version: null
   derived_from: null
-  changelog: []
+  changelog:
+    - "2.x (2026-11-12): cold-archived. Dispatch flow displaced by dynamic workflows (per-stage model in the script); last route 2026-10-23, 2 routes in the 30 days before archive. Tier matrix and outcome-backed lessons folded into ~/.claude/rules/model-tiers.md. Archive holds the full live skill (SKILL.md, references, scripts), its git history (history.bundle), and the retired Stop hook (hooks/model-router-outcome-nag.py, removed from ~/.claude/settings.json). Route log stays at ~/logs/model-router/routes.jsonl. Never delete this copy."
 
 dependencies: []
