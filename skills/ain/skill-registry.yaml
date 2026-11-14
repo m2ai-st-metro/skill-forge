@@ -1,0 +1,35 @@
+name: ain
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: ff1bf107f1bb2e60299aeaa7494c7f57345441076ac7cc830cacf4f94affa3a8
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: sales-enablement
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []

@@ -3,11 +3,11 @@
 # Consumers: Forge review pass, Sky-Lynx analysis, AutoResearch catalog awareness
 # Regenerate: python src/build_registry.py
 
-generated_at: "2026-11-12"
-total_skills: 295
+generated_at: "2026-11-14"
+total_skills: 306
 by_status:
   active: 17
-  draft: 186
+  draft: 197
   cold: 92
 
 skills:
@@ -251,6 +251,12 @@ skills:
     domain: developer-tooling
     health_score: 18.3
 
+  - name: ai-audit
+    version: "1.0.0"
+    status: draft
+    domain: ai-strategy
+    health_score: null
+
   - name: ai-code-eval-coverage-auditor
     version: "1.0.0"
     status: cold
@@ -285,6 +291,12 @@ skills:
     version: "1.0.0"
     status: draft
     domain: security-privacy
+    health_score: null
+
+  - name: ain
+    version: "1.0.0"
+    status: draft
+    domain: sales-enablement
     health_score: null
 
   - name: amdahl-ceiling-calculator
@@ -491,6 +503,12 @@ skills:
     domain: planning
     health_score: null
 
+  - name: cmd-poll
+    version: "1.0.0"
+    status: draft
+    domain: agent-observability
+    health_score: null
+
   - name: code-review-memory
     version: "1.0.0"
     status: cold
@@ -621,6 +639,12 @@ skills:
     version: "1.0.0"
     status: draft
     domain: skill-management
+    health_score: null
+
+  - name: daily
+    version: "1.0.0"
+    status: draft
+    domain: personal-ops
     health_score: null
 
   - name: dark-code-audit
@@ -887,6 +911,12 @@ skills:
     domain: agent-architecture
     health_score: 0.0
 
+  - name: human-review
+    version: "1.0.0"
+    status: draft
+    domain: document-quality
+    health_score: null
+
   - name: image-generation-gateway
     version: "1.0.0"
     status: draft
@@ -969,6 +999,12 @@ skills:
     version: "1.0.0"
     status: draft
     domain: agent-infrastructure
+    health_score: null
+
+  - name: knowledge-compiler
+    version: "1.0.0"
+    status: draft
+    domain: knowledge-management
     health_score: null
 
   - name: knowledge-work-tests
@@ -1095,6 +1131,12 @@ skills:
     version: "1.0.0"
     status: draft
     domain: mcp-tooling
+    health_score: null
+
+  - name: mda
+    version: "1.0.0"
+    status: draft
+    domain: knowledge-work
     health_score: null
 
   - name: media-transcription
@@ -1325,6 +1367,12 @@ skills:
     domain: prompting
     health_score: null
 
+  - name: prompt-rewriter
+    version: "1.0.0"
+    status: draft
+    domain: prompt-engineering
+    health_score: null
+
   - name: proposals-pattern
     version: "1.0.0"
     status: cold
@@ -1341,6 +1389,12 @@ skills:
     version: "1.0.0"
     status: cold
     domain: agent-infrastructure
+    health_score: null
+
+  - name: provisioning
+    version: "1.0.0"
+    status: draft
+    domain: devops
     health_score: null
 
   - name: publish-skill
@@ -1421,6 +1475,12 @@ skills:
     domain: video-prompting
     health_score: null
 
+  - name: seedance-shot-prompt
+    version: "1.0.0"
+    status: draft
+    domain: video-prompting
+    health_score: null
+
   - name: self-healing-pipeline
     version: "1.1.0"
     status: cold
@@ -1485,6 +1545,12 @@ skills:
     version: "1.0.0"
     status: draft
     domain: agent-infrastructure
+    health_score: null
+
+  - name: site-style-audit
+    version: "1.0.0"
+    status: draft
+    domain: frontend-design
     health_score: null
 
   - name: skill-audit

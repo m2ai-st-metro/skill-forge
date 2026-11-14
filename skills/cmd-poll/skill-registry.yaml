@@ -1,0 +1,35 @@
+name: cmd-poll
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: 1ffee583da5671859f0524c7944c25ad63f515668bef8583d3de09d4e0ff4d5f
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: agent-observability
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []
