@@ -375,11 +375,17 @@ def main() -> int:
         return hold([f"Could not inspect the PR head with git: {exc}"])
 
     # Scan full content before any truncation. A secret past MAX_CONTENT_CHARS
-    # in a large file must still hold the PR.
+    # in a large file must still hold the PR, and the model never gets a vote.
     regex_hits = scan_secrets("\n".join(contents.values()))
 
     # Structural holds are deterministic and stop the model from ever voting.
     holds = structural_holds(entries, unreadable)
+    if regex_hits:
+        holds.append(
+            "Potential secret detected in the full changed content "
+            f"({len(regex_hits)} pattern(s) matched). A human must verify before "
+            "this can merge."
+        )
     if holds:
         return hold(holds)
 
@@ -426,11 +432,12 @@ def main() -> int:
     issues = list(verdict.get("blocking_issues", []))
     summary = verdict.get("summary", "")
 
-    # Regex secret hits override the model — always hold.
-    if regex_hits or verdict.get("secrets_found"):
+    # Regex secret hits are already a deterministic hold; the model can still
+    # flag a secret it noticed in the (truncated) content it was shown.
+    if verdict.get("secrets_found"):
         decision = "request_changes"
         issues.append(
-            "Potential secret detected (regex pre-scan or model flag). "
+            "Potential secret detected (model flag). "
             "A human must verify before this can merge."
         )
 

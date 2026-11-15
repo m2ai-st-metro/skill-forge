@@ -177,6 +177,21 @@ def test_holds_a_rename(haiku_review, tmp_path, monkeypatch):
     assert "SKILL-renamed.md" in body
 
 
+def test_holds_a_copy_reported_by_the_diff_parser(haiku_review):
+    # `git diff --name-status` without -C never emits C, so feed the exact
+    # NUL-delimited record git would produce through the real parser.
+    raw = "C100\0skills/demo/SKILL.md\0skills/demo/SKILL-copy.md\0"
+    entries = haiku_review.parse_name_status_z(raw)
+    assert len(entries) == 1
+    entry = entries[0]._replace(mode="100644")
+
+    issues = haiku_review.structural_holds([entry], [])
+
+    copied = next(issue for issue in issues if "is copied to" in issue)
+    assert "`skills/demo/SKILL.md`" in copied
+    assert "`skills/demo/SKILL-copy.md`" in copied
+
+
 def test_holds_a_symlink(haiku_review, tmp_path, monkeypatch):
     repo, _ = make_repo(tmp_path)
     (repo / "skills" / "demo" / "reference.md").symlink_to("../../README.md")
@@ -209,23 +224,57 @@ def test_holds_a_secret_past_the_truncation_cap(
     references = repo / "skills" / "demo" / "references"
     references.mkdir()
     secret = "sk-ant-" + ("A" * 30)
-    (references / "large.md").write_text(
-        ("filler\n" * 10_000) + secret + "\n"
-    )
+    padding = "filler\n" * 10_000
+    assert len(padding) > haiku_review.MAX_CONTENT_CHARS
+    (references / "large.md").write_text(padding + secret + "\n")
     head = commit_head(repo)
-    captured: list[dict] = []
-    install_fake_model(monkeypatch, haiku_review, captured)
+    # The secret sits past the cap, so it is never in the prompt. A model
+    # forbidden from running proves the full-file scan caught it.
+    forbid_model(monkeypatch, haiku_review)
 
     decision, body = run_gate(haiku_review, monkeypatch, repo, head)
 
     assert decision == "request_changes"
     assert "Potential secret detected" in body
-    # The model was shown only the truncated prompt, so the regex scan of the
-    # full file is what caught it.
-    assert captured
-    prompt = captured[0]["messages"][0]["content"]
-    assert secret not in prompt
-    assert len(prompt) < len(("filler\n" * 10_000) + secret)
+
+
+def test_added_byte_identical_copy_is_scanned_from_the_head_commit(
+    haiku_review, tmp_path, monkeypatch
+):
+    repo, _ = make_repo(tmp_path)
+    # The secret lives in the base copy of SKILL.md, so the head commit can add
+    # a byte-identical copy while the original stays unmodified in the diff.
+    original = repo / "skills" / "demo" / "SKILL.md"
+    secret = "sk-ant-" + ("B" * 30)
+    original.write_text(
+        "---\nname: demo\ndescription: demo skill\n---\n" + secret + "\n"
+    )
+    git(repo, "commit", "-qam", "base with secret")
+    base_with_secret = git(repo, "rev-parse", "HEAD").stdout.strip()
+    git(repo, "update-ref", "refs/remotes/origin/main", base_with_secret)
+
+    copied = repo / "skills" / "demo" / "SKILL-copy.md"
+    copied.write_bytes(original.read_bytes())
+    head = commit_head(repo, "add byte-identical copy")
+    # Remove the working-tree copy: only the git object store still has it, so
+    # a working-tree read cannot produce the secret that holds the PR.
+    copied.unlink()
+    assert not copied.exists()
+
+    # Without copy detection git reports the new path as an addition, so the
+    # structural gate must not hold it; the secret scan is what catches it.
+    monkeypatch.chdir(repo)
+    entries = haiku_review.changed_entries("main", head)
+    assert [(entry.status, entry.path) for entry in entries] == [
+        ("A", "skills/demo/SKILL-copy.md")
+    ]
+    assert haiku_review.structural_holds(entries, []) == []
+
+    forbid_model(monkeypatch, haiku_review)
+    decision, body = run_gate(haiku_review, monkeypatch, repo, head)
+
+    assert decision == "request_changes"
+    assert "Potential secret detected" in body
 
 
 def test_reads_content_from_head_sha_not_the_working_tree(
