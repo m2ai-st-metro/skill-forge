@@ -3,12 +3,12 @@
 # Consumers: Forge review pass, Sky-Lynx analysis, AutoResearch catalog awareness
 # Regenerate: python src/build_registry.py
 
-generated_at: "2026-11-14"
-total_skills: 306
+generated_at: "2026-11-18"
+total_skills: 310
 by_status:
   active: 17
   draft: 197
-  cold: 92
+  cold: 96
 
 skills:
   - name: aar
@@ -1067,6 +1067,12 @@ skills:
     domain: infrastructure
     health_score: null
 
+  - name: long-form-youtube
+    version: "1.0.0"
+    status: cold
+    domain: youtube-content
+    health_score: null
+
   - name: loop-of-loops-mapper
     version: "1.0.0"
     status: draft
@@ -1457,6 +1463,12 @@ skills:
     domain: agentic-commerce
     health_score: null
 
+  - name: retention-audit
+    version: "1.0.0"
+    status: cold
+    domain: youtube-content
+    health_score: null
+
   - name: role-prompt-kit
     version: "1.0.0"
     status: draft
@@ -1589,6 +1601,12 @@ skills:
     domain: agent-governance
     health_score: null
 
+  - name: storytelling-hooks
+    version: "1.0.0"
+    status: cold
+    domain: youtube-content
+    health_score: null
+
   - name: strategic-timing-matrix
     version: "1.0.0"
     status: draft
@@ -1641,6 +1659,12 @@ skills:
     version: "1.0.0"
     status: draft
     domain: model-usage
+    health_score: null
+
+  - name: titles-and-thumbnails
+    version: "1.0.0"
+    status: cold
+    domain: youtube-content
     health_score: null
 
   - name: tldr
