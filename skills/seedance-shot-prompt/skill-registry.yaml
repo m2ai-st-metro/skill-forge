@@ -1,0 +1,35 @@
+name: seedance-shot-prompt
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: dbfe8754832834883716dcc148093b8004b37ef193abb06c182f9f3df4e3f4e8
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: video-prompting
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []

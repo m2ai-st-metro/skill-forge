@@ -1,0 +1,36 @@
+name: storytelling-hooks
+version: "1.0.0"
+status: cold
+created: "2026-11-16"
+last_reviewed: "2026-11-18"
+sync_hash: null
+
+source:
+  type: external
+  url: "https://github.com/yaxeen/storytelling-skills"
+  author: "yaxeen"
+  date: "2026-11-16"
+
+taxonomy:
+  domain: youtube-content
+  complexity: intermediate
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog:
+    - "1.0.0 (2026-11-18): cold-archived before its 2026-11-30 gate. Matthew chose Mark's Content-to-Client kit skills (installed project-local in ~/projects/m2ai-youtube/.claude/skills/) as the YouTube scripting and packaging base, displacing the yaxeen suite. Removed from ~/.claude/skills. Never delete this copy."
+
+dependencies: []

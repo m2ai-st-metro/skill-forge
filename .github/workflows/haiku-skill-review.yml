@@ -4,9 +4,13 @@ name: Haiku skill review
 # waiting on a manual merge. Claude Haiku checks structure + secrets; if it
 # approves and nothing is flagged, the PR is squash-merged. Anything it can't
 # clear is labelled `needs-human` and left open.
+#
+# pull_request_target runs THIS workflow and haiku_review.py from the base
+# branch, never from the PR head. The head is fetched as git data only (no
+# checkout, no import, no install), and the merge is pinned to the reviewed SHA.
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened]
     paths:
       - 'skills/**'
@@ -25,9 +29,11 @@ jobs:
     if: startsWith(github.head_ref, 'forge/')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out base ref only
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # need base..HEAD diff
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0  # need full history for the base...head merge-base
 
       - uses: actions/setup-python@v5
         with:
@@ -36,11 +42,20 @@ jobs:
       - name: Install Anthropic SDK
         run: pip install anthropic
 
+      - name: Fetch PR head as data (never checked out)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags origin "pull/${PR}/head:refs/remotes/origin/pr-head"
+          test "$(git rev-parse refs/remotes/origin/pr-head)" = "$HEAD_SHA"
+
       - name: Run Haiku review
         id: review
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python .github/scripts/haiku_review.py
 
       - name: Post review comment
@@ -54,7 +69,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR" --squash --delete-branch
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"
 
       - name: Flag for human (changes requested)
         if: steps.review.outputs.decision != 'approve'

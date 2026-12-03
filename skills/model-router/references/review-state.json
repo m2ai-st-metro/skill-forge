@@ -1,0 +1,134 @@
+{
+  "_comment": "Trust-ladder state for the model-router review loop. Lives OUTSIDE routes.jsonl deliberately (war-game failure mode 7): if the log is ever truncated or rotated, the rung must not silently reset. Written by the Phase 3.5 review pass and by rung changes only. rung 1 = propose only; 2 = auto-write mechanical ops; 3 = auto-write new lessons.",
+  "rung": 1,
+  "passes_at_rung": 0,
+  "confirmed_predictions": 1,
+  "graduation_requires": {
+    "rung_1_to_2": "5 lessons whose falsifiable prediction was later CONFIRMED by a route outcome. Approval alone does not count.",
+    "rung_2_to_3": "10 further confirmed predictions at rung 2 with zero reverted auto-edits."
+  },
+  "demotion_rule": "Any auto-written lesson that Matthew reverts, or any lesson whose prediction is REFUTED, drops the rung by one immediately and resets passes_at_rung to 0.",
+  "predictions": [
+    {
+      "id": "PL1",
+      "status": "open",
+      "opened": "2026-08-13",
+      "review_pass": "rt-1786667221689-o15o",
+      "lesson": "Fable dispatch does not surface its deliverable on first return",
+      "prediction": "A route on tier F whose deliverable is the return text, dispatched WITHOUT an explicit final-message-is-the-deliverable contract, will produce a first response lacking the deliverable and require a nudge.",
+      "confirm_when": "A future tier-F route dispatched without the contract needs a nudge (confirms), or several such routes return their deliverable cleanly on first try (refutes).",
+      "counts_toward_graduation": true
+    },
+    {
+      "id": "PL2",
+      "status": "refuted",
+      "opened": "2026-08-13",
+      "review_pass": "rt-1786667221689-o15o",
+      "lesson": "Route by deliverable channel, not just reasoning depth",
+      "prediction": "A route on tier S or H whose deliverable is return-text only, with no file written for the main loop to read back, will produce a non-clean outcome; artifact-writing routes at the same tiers will not.",
+      "confirm_when": "Both halves must hold. A return-text-only S/H route that comes back clean REFUTES this, and refutation is the more likely outcome to watch for given n is small.",
+      "counts_toward_graduation": true,
+      "resolved": "2026-08-28",
+      "resolution": "rt-1787262091897-36gf: an artifact-writing Sonnet route graded needed-rework (false absence claim in the written file). Second clause failed as written; the self-report RULE's non-graduating prediction is what 36gf actually confirms."
+    },
+    {
+      "id": "PL3",
+      "status": "open",
+      "opened": "2026-08-13",
+      "review_pass": "rt-1786667221689-o15o",
+      "lesson": "Dispatched reviewers and AAR agents get read-only authority over shared state",
+      "prediction": "A route on any tier whose task is review or AAR and which carries delete or write authority over state other processes also touch will produce a non-clean outcome; propose-only equivalents will not.",
+      "confirm_when": "Note the confound: this session now routes reviewers propose-only BY POLICY, so confirming evidence requires a write-authorised review dispatch that we will rarely create on purpose. Treat a long run of clean propose-only reviews as weak support only, not confirmation.",
+      "counts_toward_graduation": true
+    },
+    {
+      "id": "PL4",
+      "status": "confirmed",
+      "opened": "2026-08-18",
+      "review_pass": "rt-1787096558261-7flo",
+      "lesson": "Artifact contract on tier F kills fabrication; residual failure is latency (hold ~20 min before redoing inline)",
+      "prediction": "A tier-F route with a verified on-disk artifact contract that stays under roughly 20 minutes will grade clean; a contract-carrying F route marked needed-rework will cite latency or duplicated effort, never a fabricated completion claim.",
+      "confirm_when": "Confirmed by the next contract-carrying F needed-rework whose stated reason is latency/duplication (or a run of clean sub-20-min contract routes). REFUTED by any contract-carrying F route marked needed-rework for a false claim.",
+      "counts_toward_graduation": true,
+      "resolved": "2026-08-28",
+      "resolution": "rt-1787421477459-jhc2 and rt-1787423337864-a76p: contract-carrying F routes, ~6 min, first return, clean. Affirmative half, n=2; negative half untested."
+    },
+    {
+      "id": "PL5",
+      "status": "open",
+      "opened": "2026-08-18",
+      "review_pass": "rt-1787096558261-7flo",
+      "lesson": "Sonnet recon fan-out reliable; Sonnet authoring under hard style rules needs an automated lint gate",
+      "prediction": "S recon/classification/verification routes keep a high clean rate; an S authoring route under the no-em-dash rule with no lint gate will eventually ship a style-only needed-rework.",
+      "confirm_when": "Confirmed by the next style-only S authoring failure without a gate, or by a sustained clean streak on gated authoring. REFUTED if a gated S authoring route still ships an em-dash violation.",
+      "counts_toward_graduation": true
+    },
+    {
+      "id": "PL6",
+      "status": "open",
+      "opened": "2026-08-28",
+      "review_pass": "rt-1787893751298-rvo7",
+      "lesson": "Stale integration target",
+      "prediction": "Routes on any tier naming an integration by product only, no host pinned, with an MCP connector to a retired instance present, will produce a non-clean outcome; host-pinned equivalents will not.",
+      "confirm_when": "REFUTED by a host-unpinned route under those conditions that audits the live instance.",
+      "counts_toward_graduation": true
+    },
+    {
+      "id": "PL7",
+      "status": "open",
+      "opened": "2026-08-28",
+      "review_pass": "rt-1787893751298-rvo7",
+      "lesson": "First-return defect is not Fable-specific; the contract is the variable",
+      "prediction": "Contract-less O/S subagent routes whose deliverable is return text will need a nudge or return a description; contract-carrying ones will not.",
+      "confirm_when": "REFUTED by a run of contract-less O/S subagent routes that surface the deliverable on first return.",
+      "counts_toward_graduation": true
+    },
+    {
+      "id": "PL8",
+      "status": "open",
+      "opened": "2026-08-28",
+      "review_pass": "rt-1787893751298-rvo7",
+      "lesson": "False negatives are the sharp edge (corollary to the self-report rule)",
+      "prediction": "Recon routes reporting a negative about a remote host will be wrong at a higher rate than their positive claims in the same batch.",
+      "confirm_when": "REFUTED by a window where a positive claim is falsified and no negative is.",
+      "counts_toward_graduation": true
+    },
+    {
+      "id": "PL9",
+      "status": "open",
+      "opened": "2026-08-28",
+      "review_pass": "retro-2026-08-28 (Phase 4, main loop)",
+      "lesson": "Recon/verification fan-out defaults to Sonnet regardless of stakes",
+      "prediction": "Recon/verification routes on F or O will not show a lower non-clean rate than S recon routes in the same 30-day window.",
+      "confirm_when": "REFUTED by an S recon failure that an F or O rerun of the same prompt gets right.",
+      "counts_toward_graduation": true
+    }
+  ],
+  "history": [
+    {
+      "ts": "2026-08-13",
+      "event": "initialised at rung 1",
+      "note": "Loop built this session. No review pass has run yet."
+    },
+    {
+      "ts": "2026-08-13",
+      "event": "review pass 1 complete, 3 lessons accepted",
+      "note": "Reviewer rt-1786667221689-o15o (Fable, orthogonal). All 21 cited route ids verified against the raw log; every claim matched. It also caught a stale outcome count in its own brief and put its hardest finding on its own tier. Wrote nothing: rung 1 discipline held under a real pass. Separately produced finding F4, a defect in the loop built the same day (see card Q-20260813-0015). 3 seeded lessons from the 2026-08-13 P6 corrections are excluded from the graduation counter: they were human-approved proposals, not this reviewer's track record."
+    },
+    {
+      "ts": "2026-08-18",
+      "event": "review pass 2 complete, 2 lessons proposed, 2 accepted by Matthew (PL4, PL5)",
+      "note": "Reviewer rt-1787096558261-7flo (Sonnet, orthogonal to the Fable-heavy window). Corrected the orchestrator's own premise (4 fable non-clean was raw-event double counting; 2 distinct routes after last-outcome-wins dedup), returned honest nulls on tier-mismatch and shouldnt-have-dispatched, and held to the high bar (prior acceptance was 0-for-5). Window: 59 real routes, 0 orphan dispatches, 3 final non-clean (~5%). Lessons written by the main loop on Matthew's explicit AskUserQuestion approval; rung 1 discipline held."
+    },
+    {
+      "ts": "2026-08-28",
+      "event": "review pass 4 complete, 2 lessons + 1 corollary proposed, all accepted by Matthew; PL2 REFUTED, PL4 CONFIRMED",
+      "note": "Reviewer rt-1787893751298-rvo7 (Fable, orthogonal to a Sonnet/Opus window of 15 routes, 3 non-clean). Every claim cited route ids. PL2 refutation triggers the demotion rule: rung already at floor 1, passes_at_rung reset to 0. confirmed_predictions 1 of 5 needed for rung 2. Lessons written by the main loop on Matthew's explicit approval; rung 1 discipline held. Flagged unresolved: SKILL.md Phase 2 forbids Opus subagents while 3 were dispatched this window."
+    },
+    {
+      "ts": "2026-08-28",
+      "event": "Phase 4 retro (main loop, evidence table approved by Matthew first). 3 lessons edits applied: PL9 opened, mzrn added to PL4 evidence (n=3), Opus-inline premise retired. Open predictions PL1/3/5/6/7/8 unchanged: no qualifying routes.",
+      "note": "Ladder decision (Matthew): keep 5 confirmations for rung 2; default reviewer tier becomes Sonnet for cost. HOT threshold fixed 0.34/3 -> 0.30/5 (old pair unreachable: 1/3 < 0.34). SKILL.md reconciled: main loop Fable, Opus dispatchable, L tier repointed to M5 llama-server with 16k guard, --tokens required on outcome when usage known."
+    }
+  ]
+}

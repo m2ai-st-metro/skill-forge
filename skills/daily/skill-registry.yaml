@@ -1,0 +1,35 @@
+name: daily
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: b23b67d5fc33f4621b916578584c4c0d43e04751ce7b4428986cb08a74736ab0
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: personal-ops
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []

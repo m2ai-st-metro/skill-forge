@@ -1,0 +1,35 @@
+name: prompt-rewriter
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: 08233e73454e52b7a11960cc06e0f884da67bd93b63fb34c6a757e12cc170136
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: prompt-engineering
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []

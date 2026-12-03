@@ -1,0 +1,35 @@
+name: ai-audit
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: dfbe42cf07a989819fd07940eead95a30b8a1f7976c678f1d42f61d258bf6d88
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: ai-strategy
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []

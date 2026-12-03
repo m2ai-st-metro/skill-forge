@@ -1,0 +1,35 @@
+name: provisioning
+version: "1.0.0"
+status: draft
+created: null
+last_reviewed: null
+sync_hash: 707efa110d5a922ebc120b0174032a4641af1d561e5a0733d7e6b911de9ee2c4
+
+source:
+  type: null
+  url: null
+  author: null
+  date: null
+
+taxonomy:
+  domain: devops
+  complexity: null
+
+metrics:
+  invocations_30d: 0
+  last_invoked: null
+  manual_rating: null
+  health_score: null
+
+learning:
+  total_patches_applied: 0
+  total_patches_proposed: 0
+  last_patch_at: null
+  effectiveness_score: null
+
+lineage:
+  parent_version: null
+  derived_from: null
+  changelog: []
+
+dependencies: []
