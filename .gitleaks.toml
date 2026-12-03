@@ -1,0 +1,10 @@
+# Gitleaks config for skill-forge.
+# Extends the default ruleset with one narrow allowlist.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Teletraan handoff Attempt-Key lines hold attempt ids, not credentials. Each value equals the handoff's own filename stem (a-<16 hex>). Anchored to the whole finding so any other secret on other lines is still flagged."
+regexTarget = "match"
+regexes = ['''^Attempt-Key: a-[0-9a-f]{16}$''']
